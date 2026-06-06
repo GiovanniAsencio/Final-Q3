@@ -1,0 +1,57 @@
+---
+title: "Final Q3"
+author: "Giovanni Asencio"
+date: "2026-05-15"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tigerstats)
+library(tidyverse)
+```
+```{r}
+gss <- read.csv("GSS1996.csv")
+
+gss3 <- gss %>%
+ filter(REGION %in% c("SOUTH ATLANTIC","PACIFIC","MOUNTAIN"))
+```
+Final Q3.   This question is based on the GSS1996.csv data set.   The research questions is this:  "Is there a difference in the 2016 voter turnout based on region of the country?"
+
+In the GSS1996.csv data set, Voted is the variable recording whether one voted in 2016 or not.
+For purposes of this problem, compare regions SOUTH ATLANTIC, PACIFIC, AND MOUNTAIN
+
+Your mission, should you decide to accept, is to analyze the GSS data for these three regions, and answer the research question. 
+
+# Introduction
+This project examines whether voter turnout differs by region of the United States. The data come from the GSS1996 data set. The variables used are Voted and Region. The regions being compared are South Atlantic, Pacific, and Mountain.
+# Methods
+Both variables are categorical. A bar chart and contingency table will be used to summarize the data. A chi-square test of independence will be used to determine whether voter turnout is related to region.
+# Data Description
+
+## Graphical Description 
+```{r}
+ggplot(gss3, aes(x = REGION, fill = VOTE12)) +
+ geom_bar(position = "fill") +
+ labs(
+   title = "Voter Turnout by Region",
+   x = "Region",
+   y = "Proportion"
+ )
+```
+## Numberical Description
+```{r}
+table(gss3$REGION, gss3$VOTE12)
+```
+# Inferential results
+```{r}
+chisq.test(table(gss3$REGION, gss3$VOTE12))
+```
+# Summary and Conclustions
+The bar chart and contingency table suggest that voting rates differ somewhat among the three regions. The South Atlantic region had the highest proportion of voters, while the Pacific region had the lowest.
+
+A chi-square test of independence was used to determine whether voting behavior is related to region. The test produced a p-value of 0.09256. If there were truly no relationship between region and voting behavior, there would be about a 9.26% chance of obtaining results at least this different due to random sampling alone.
+
+Because the p-value is greater than 0.05, there is not enough evidence to conclude that voting behavior is related to region. We fail to reject the null hypothesis and conclude that voter turnout does not differ significantly among the South Atlantic, Pacific, and Mountain regions in this sample.
+
+
