@@ -43,6 +43,7 @@ ggplot(gss3, aes(x = REGION, fill = VOTE12)) +
 ```{r}
 table(gss3$REGION, gss3$VOTE12)
 ```
+The South Atlantic region had the highest proportion of people who reported voting, while the Pacific region had the lowest proportion.
 # Inferential results
 ```{r}
 chisq.test(table(gss3$REGION, gss3$VOTE12))
